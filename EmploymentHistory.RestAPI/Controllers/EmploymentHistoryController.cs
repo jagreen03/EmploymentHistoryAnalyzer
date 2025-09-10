@@ -16,6 +16,21 @@ namespace EmploymentHistory.RestAPI.Controllers
 			_dataService = dataService;
 		}
 
+		// GET api/employmenthistory/hello
+		[HttpGet("hello")]
+		public ActionResult<string> GetHello()
+		{
+			return "Hello World! This is a GET request.";
+		}
+
+		// POST api/employmenthistory/hello
+		// The request body can be empty.
+		[HttpPost("hello")]
+		public ActionResult<string> PostHello()
+		{
+			return "Hello World! This is a POST request.";
+		}
+
 		/// <summary>
 		/// Retrieves the complete, raw timeline of all employment and unemployment events.
 		/// </summary>

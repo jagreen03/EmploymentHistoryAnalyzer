@@ -24,6 +24,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\EmploymentHistory.Core\EmploymentHistory.Core.csproj" />
+    <ProjectReference Include="..\EmploymentHistory.Shared\EmploymentHistory.Shared.csproj" />
   </ItemGroup>
 
   <ItemGroup>

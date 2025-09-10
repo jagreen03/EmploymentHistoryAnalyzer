@@ -6,14 +6,31 @@ namespace EmploymentHistory.Core
 {
 	public class TimelineManager : ITimelineManager
 	{
-		private readonly List<JobEmployment> _jobs = new List<JobEmployment>();
+		private readonly List<JobEmployment> _jobs;
+		private readonly IGapDetector _gapDetector;
+
+		public TimelineManager(IGapDetector gapDetector)
+		{
+			_gapDetector = gapDetector;
+			_jobs = new List<JobEmployment>();
+		}
 
 		public void AddJob(JobEmployment job)
 		{
 			_jobs.Add(job);
 		}
+		public IEnumerable<JobEmployment> GetJobEmployments()
+		{
+			return _jobs; // Return the underlying list of jobs
+		}
+
+		public List<UnemploymentPeriodWithEmployer> GetUnemploymentGaps()
+		{
+			return _gapDetector.DetectGaps(_jobs);
+		}
 
 		// This is the key method to calculate the unemployment intervals.
+		[Obsolete("CalculateUnemploymentIntervals is deprecated. Use GetUnemploymentGaps() instead.", false)] // 'false' for warning
 		public List<UnemploymentPeriod> CalculateUnemploymentIntervals(string format, string presentContext)
 		{
 			var unemploymentPeriods = new List<UnemploymentPeriod>();
@@ -22,16 +39,23 @@ namespace EmploymentHistory.Core
 
 			for(int i = 0; i < sortedJobs.Count - 1; i++)
 			{
-				var currentJob = sortedJobs[i];
-				var nextJob = sortedJobs[i + 1];
+				var previousJob  = sortedJobs[i];
+				var nextJob  = sortedJobs[i + 1];
+				/* This is confusing and calculation here is "negative logic" for a gap of employment
+				 * 1. Starting: A GAP begins where a JOB ends... so the value of its current.EndDate.
+				 * 2. Ending: nextJob is looking ahead to a JOB in a GAP so nextJob.StartDate is the ending.
+				 * 3. Starting time of a GAP would be the day before you lost your current 
+				 */
+				var gapStartDate = previousJob.EndDate.AddDays(1).Date;
 
-				if(currentJob.EndDate < nextJob.StartDate)
+				var gapEndDate = nextJob.StartDate.AddDays(-1).Date;
+				if(gapStartDate > gapEndDate)
 				{
 					unemploymentPeriods.Add(new UnemploymentPeriod(
-						startDate: currentJob.EndDate.AddDays(1),
-						endDate: nextJob.StartDate.AddDays(-1),
-						context: string.Format(format, currentJob.EmployerName, nextJob.EmployerName),
-						previousJob: currentJob // Assign the previous job
+						startDate: gapStartDate ,
+						endDate: gapEndDate,
+						context: string.Format(format, previousJob .EmployerName, nextJob .EmployerName),
+						previousJob: previousJob
 					));
 				}
 			}

@@ -17,7 +17,7 @@ namespace EmploymentHistory.Core
 	/// which can be substituted for the base class implementation.
 	/// </para>
 	/// </remarks>
-	public class JobEmployment : EmploymentPeriod, ITimelineEvent
+	public class JobEmployment : EmploymentPeriod, ITimelineEvent, IActivityPeriod
 	{
 		/// <summary>
 		/// Initializes a new instance of the <see cref="JobEmployment"/> class.
@@ -63,6 +63,11 @@ namespace EmploymentHistory.Core
 		/// Gets or sets the list of software applications used during the employment.
 		/// </summary>
 		public List<SoftwareApplication> Applications { get; set; } = new List<SoftwareApplication>();
+
+		/// <summary>
+		/// 
+		/// </summary>
+		public string Context => "Employment";
 
 		/// <summary>
 		/// Creates a human-readable description of the job for timeline display.

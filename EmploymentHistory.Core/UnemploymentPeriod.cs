@@ -25,7 +25,7 @@ namespace EmploymentHistory.Core
 		/// <param name="endDate">The end date of the unemployment period.</param>
 		/// <param name="context">The descriptive context for the transition.</param>
 		/// <param name="previousJob">The job held before this period of unemployment.</param>
-		public UnemploymentPeriod(DateTime startDate, DateTime endDate, string context, JobEmployment previousJob)
+		public UnemploymentPeriod(DateTime startDate, DateTime endDate, string context, JobEmployment? previousJob)
 			: base(startDate, endDate)
 		{
 			Context = context;

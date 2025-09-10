@@ -1,15 +1,39 @@
-using EmploymentHistory.Core;
-
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-
 using System;
 using System.Collections.Generic;
+
+using EmploymentHistory.Core;
+using EmploymentHistory.Shared;
+
+using Microsoft.ApplicationInsights.Channel;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace EmploymentHistory.Core.Tests
 {
 	[TestClass]
 	public class UnemploymentPeriodTests
 	{
+		private JobEmployment previousJob = new JobEmployment(
+				startDate: new DateTime(2006, 7, 1),
+				endDate: new DateTime(2008, 5, 31),
+				employer: EmploymentConstants.NmerexCorp,
+				job: "Sr. Software/Systems Developer",
+				location: "Atlanta, GA",
+				type: JobType.ContractorAndDirectHire, apps: []
+				);
+
+		[TestInitialize]
+		public void initialize()
+		{
+			previousJob = new JobEmployment(
+				startDate: new DateTime(2006, 7, 1),
+				endDate: new DateTime(2008, 5, 31),
+				employer: EmploymentConstants.NmerexCorp,
+				job: "Sr. Software/Systems Developer",
+				location: "Atlanta, GA",
+				type: JobType.ContractorAndDirectHire, apps: []
+				);
+		}
+
 		[TestMethod]
 		public void DurationInMonths_SameMonth_ReturnsZero()
 		{
@@ -18,7 +42,7 @@ namespace EmploymentHistory.Core.Tests
 				startDate: new DateTime(2025, 8, 1),
 				endDate: new DateTime(2025, 8, 31),
 				context: "Test Context",
-				previousJob: null
+				previousJob: previousJob
 			);
 
 			// Act
@@ -36,7 +60,7 @@ namespace EmploymentHistory.Core.Tests
 				startDate: new DateTime(2025, 8, 15),
 				endDate: new DateTime(2025, 9, 10),
 				context: "Test Context",
-				previousJob: null
+				previousJob: previousJob
 			);
 
 			// Act
@@ -54,7 +78,7 @@ namespace EmploymentHistory.Core.Tests
 				startDate: new DateTime(2025, 8, 15),
 				endDate: new DateTime(2025, 9, 14),
 				context: "Test Context",
-				previousJob: null
+				previousJob: previousJob
 			);
 
 			// Act
@@ -72,7 +96,7 @@ namespace EmploymentHistory.Core.Tests
 				startDate: new DateTime(2025, 1, 15),
 				endDate: new DateTime(2025, 3, 14),
 				context: "Test Context",
-				previousJob: null
+				previousJob: previousJob
 			);
 
 			// Act
@@ -90,7 +114,7 @@ namespace EmploymentHistory.Core.Tests
 				startDate: new DateTime(2025, 1, 31),
 				endDate: new DateTime(2025, 2, 28),
 				context: "Test Context",
-				previousJob: null
+				previousJob: previousJob
 			);
 
 			// Act
@@ -108,7 +132,7 @@ namespace EmploymentHistory.Core.Tests
 				startDate: new DateTime(2025, 1, 31),
 				endDate: new DateTime(2025, 2, 27),
 				context: "Test Context",
-				previousJob: null
+				previousJob: previousJob
 			);
 
 			// Act
@@ -126,7 +150,7 @@ namespace EmploymentHistory.Core.Tests
 				startDate: new DateTime(2025, 1, 31),
 				endDate: new DateTime(2025, 3, 31),
 				context: "Test Context",
-				previousJob: null
+				previousJob: previousJob
 			);
 
 			// Act

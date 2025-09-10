@@ -55,7 +55,7 @@ namespace EmploymentHistory.Core
 		{
 			if(endDate < startDate)
 			{
-				throw new ArgumentException("The start date must be before the end date.", nameof(endDate));
+				throw new ArgumentException(ExceptionMessages.StartDateBeforeEndDate, nameof(endDate));
 			}
 
 			StartDate = startDate;
