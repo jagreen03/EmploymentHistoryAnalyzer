@@ -8,6 +8,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EmploymentHistory.Core\EmploymentHistory.Core.csproj" />
     <ProjectReference Include="..\EmploymentHistory.Shared\EmploymentHistory.Shared.csproj" />
   </ItemGroup>
 

@@ -70,35 +70,6 @@ namespace EmploymentHistory.Core
 		public string Context => "Employment";
 
 		/// <summary>
-		/// Creates a human-readable description of the job for timeline display.
-		/// </summary>
-		/// <returns>A formatted string detailing the job, duration, location, and applications used.</returns>
-		public string GetTimelineDescription()
-		{
-			var appDescriptions = Applications.Select(app =>
-			{
-				var members = app.KeyTeamMembers.Any()
-					? "\n      - Key Team Members: " + string.Join(", ", app.KeyTeamMembers.Select(p => $"{p.Person.Name} ({p.Role})"))
-					: "";
-
-				return $"  - App: {app.Name} ({app.RoleOnProject})\n    - Description: {app.Description}\n    - Tech: {string.Join(", ", app.Technologies)}{members}";
-			});
-
-			var appSummary = Applications.Any() ? $"\n  Applications:\n{string.Join("\n", appDescriptions)}" : "";
-
-			return $"  - at {EmployerName} as {JobTitle} ({Type}). Duration: {Duration.TotalDays / (365.25 / 12):F0} months. Location: {Location}.{appSummary}";
-		}
-
-		/// <summary>
-		/// Calculates the duration of the job in months, with a rounding-up strategy.
-		/// </summary>
-		/// <remarks>
-		/// This overrides the base implementation to provide a "benefit of the doubt"
-		/// calculation, where any partial month worked counts as a full month. This
-		/// is a key example of the <b>Liskov Substitution Principle (LSP)</b> in practice.
-		/// </remarks>
-		/// <returns>The calculated duration of the job in months.</returns>
-		/// <summary>
 		/// Calculates the duration of the job in months, using a rounding-up strategy
 		/// that considers how much of a partial month was worked.
 		/// </summary>
@@ -121,8 +92,8 @@ namespace EmploymentHistory.Core
 		/// <returns>The calculated duration of the job in months.</returns>
 		public override int DurationInMonths()
 		{
-			// Start with the base number of full calendar months.
-			int months = base.DurationInMonths();
+			// Start with the number of full calendar months.
+			int months = (EndDate.Year - StartDate.Year) * 12 + EndDate.Month - StartDate.Month;
 
 			// Add a month for the partial month, if it meets our business criteria.
 			if(ShouldRoundUpPartialMonth())
@@ -167,5 +138,24 @@ namespace EmploymentHistory.Core
 			return roundUpStartMonth || roundUpEndMonth;
 		}
 
+		/// <summary>
+		/// Creates a human-readable description of the job for timeline display.
+		/// </summary>
+		/// <returns>A formatted string detailing the job, duration, location, and applications used.</returns>
+		public string GetTimelineDescription()
+		{
+			var appDescriptions = Applications.Select(app =>
+			{
+				var members = app.KeyTeamMembers.Any()
+					? "\n      - Key Team Members: " + string.Join(", ", app.KeyTeamMembers.Select(p => $"{p.Person.Name} ({p.Role})"))
+					: "";
+
+				return $"  - App: {app.Name} ({app.RoleOnProject})\n    - Description: {app.Description}\n    - Tech: {string.Join(", ", app.Technologies)}{members}";
+			});
+
+			var appSummary = Applications.Any() ? $"\n  Applications:\n{string.Join("\n", appDescriptions)}" : "";
+
+			return $"  - at {EmployerName} as {JobTitle} ({Type}). Duration: {DurationInMonths()} months. Location: {Location}.{appSummary}";
+		}
 	}
 }
