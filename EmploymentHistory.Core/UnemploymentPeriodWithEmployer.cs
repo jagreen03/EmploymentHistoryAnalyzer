@@ -4,31 +4,32 @@ using System.Linq;
 
 namespace EmploymentHistory.Core
 {
-	public class UnemploymentPeriodWithEmployer : ITimelineEvent
+	public class UnemploymentPeriodWithEmployer : EmploymentPeriod, ITimelineEvent
 	{
-		public DateTime StartDate { get; set; }
-		public DateTime EndDate { get; set; }
 		public string PreviousEmployerName { get; set; } = string.Empty;
 		public List<string> AdditionalReasons { get; set; } = new List<string>();
 		public double UnemploymentRateAverage { get; set; }
 
-		public int DurationInMonths()
+		// This constructor takes the required start and end dates and passes them to the base class.
+		public UnemploymentPeriodWithEmployer(DateTime startDate, DateTime endDate)
+			: base(startDate, endDate)
 		{
-			// Calculate the duration of the unemployment period in months.
-			var months = (EndDate.Year - StartDate.Year) * 12 + EndDate.Month - StartDate.Month;
-			// Subtract a month if the end day is before the start day in the same month span.
-			if(EndDate.Day < StartDate.Day)
-			{
-				months--;
-			}
-			return months;
 		}
+
+		// Ensure you also have a parameterless constructor if needed, or if this is the only constructor,
+		// you must use it wherever you instantiate UnemploymentPeriodWithEmployer.
+		public UnemploymentPeriodWithEmployer() : base(DateTime.MinValue, DateTime.MaxValue) { }
 
 		/// <summary>
 		/// Creates a human-readable description of the unemployment period for timeline display.
 		/// </summary>
 		/// <returns>A formatted string detailing the unemployment period.</returns>
-		public string GetTimelineDescription()
+		string ITimelineEvent.GetTimelineDescription()
+		{
+			return $"[GAP] Unemployment Period (After: {PreviousEmployerName})";
+		}
+
+		public string GetFormattedConsoleDescription()
 		{
 			var reasons = AdditionalReasons.Any()
 				? $"\n        Additional Reasons:\n            - {string.Join("\n            - ", AdditionalReasons)}"
