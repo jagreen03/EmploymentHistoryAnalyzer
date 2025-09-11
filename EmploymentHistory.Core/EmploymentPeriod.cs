@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace EmploymentHistory.Core
 {
@@ -99,11 +100,11 @@ namespace EmploymentHistory.Core
 		/// <returns>The duration of the period in months, calculated according to the specific rules of the derived class.</returns>
 		public virtual int DurationInMonths()
 		{
-			// This default, "fallback" implementation calculates the total months.
-			int months = ((EndDate.Year - StartDate.Year) * 12) + EndDate.Month - StartDate.Month;
-
-			// Ensure it doesn't give a negative value for same-month periods.
-			if(months < 0) return 0;
+			int months = (EndDate.Year - StartDate.Year) * 12 + EndDate.Month - StartDate.Month;
+			if(EndDate.Day < StartDate.Day)
+			{
+				months--;
+			}
 			return months;
 		}
 	}

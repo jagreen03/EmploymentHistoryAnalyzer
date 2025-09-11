@@ -24,10 +24,30 @@ namespace EmploymentHistory.Core
 			return months;
 		}
 
+		/// <summary>
+		/// Creates a human-readable description of the unemployment period for timeline display.
+		/// </summary>
+		/// <returns>A formatted string detailing the unemployment period.</returns>
 		public string GetTimelineDescription()
 		{
-			var reasons = AdditionalReasons.Any() ? $"\n  - Reasons:\n    - {string.Join("\n    - ", AdditionalReasons)}" : "";
-			return $"  - Between jobs at {PreviousEmployerName} and the next employer.{reasons}";
+			var reasons = AdditionalReasons.Any()
+				? $"\n        Additional Reasons:\n            - {string.Join("\n            - ", AdditionalReasons)}"
+				: "";
+
+			var previousEmployer = !string.IsNullOrEmpty(PreviousEmployerName)
+				? $"\n        Previous Employer: {PreviousEmployerName}"
+				: "";
+
+			var unemploymentRate = UnemploymentRateAverage > 0
+				? $"\n        Average Unemployment Rate: {UnemploymentRateAverage:F1}%"
+				: "";
+
+			return $"  [GAP] Unemployment Period\n" +
+				   $"        Time Frame: {StartDate:d} To: {EndDate:d}\n" +
+				   $"        Duration: {DurationInMonths()} months" +
+				   $"{previousEmployer}" +
+				   $"{unemploymentRate}" +
+				   $"{reasons}";
 		}
 	}
 }
